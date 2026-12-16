@@ -1,0 +1,74 @@
+{
+  "input": "sales_by_store.csv",
+  "group_col": "group",
+  "value_col": "daily_sales",
+  "qc": {
+    "n_rows_input": 24,
+    "n_rows_used": 21,
+    "n_rows_excluded": 3,
+    "n_excluded_missing_or_non_numeric_value": 2,
+    "n_excluded_empty_group": 1
+  },
+  "descriptive": [
+    {
+      "group": "研修あり",
+      "n": 11,
+      "mean": 549.545455,
+      "sd": 30.304302,
+      "median": 558.2,
+      "q1": 532.7,
+      "q3": 573.85,
+      "min": 480.9,
+      "max": 583.0,
+      "outliers_iqr": 0
+    },
+    {
+      "group": "研修なし",
+      "n": 10,
+      "mean": 459.57,
+      "sd": 90.073279,
+      "median": 442.0,
+      "q1": 406.25,
+      "q3": 467.225,
+      "min": 382.9,
+      "max": 700.0,
+      "outliers_iqr": 1
+    }
+  ],
+  "tests": {
+    "alpha": 0.05,
+    "design": "independent",
+    "groups": [
+      "研修あり",
+      "研修なし"
+    ],
+    "k": 2,
+    "shapiro": {
+      "研修あり": {
+        "W": 0.8992475028160631,
+        "p": 0.18097648887302237
+      },
+      "研修なし": {
+        "W": 0.7006220636697326,
+        "p": 0.000896337210727901
+      }
+    },
+    "primary": {
+      "name": "Welchのt検定（対応なし）",
+      "statistic": 3.007873769741809,
+      "df": 10.844191428118142,
+      "p": 0.01208807072116337,
+      "significant": true
+    },
+    "sensitivity": {
+      "name": "Mann-Whitney U検定（感度分析）",
+      "statistic": 99.0,
+      "p": 0.0021899994345199467,
+      "significant": true
+    },
+    "effect_size": {
+      "name": "Cohen's d",
+      "value": 1.3679144871219364
+    }
+  }
+}
